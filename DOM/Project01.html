@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=\, initial-scale=1.0">
+    <title>Background Color Changer</title>
+    <style>
+        .button{
+            height: 50px;
+            width: 50px;
+            
+        }
+        #red{
+            background-color: red;
+        }
+        #green{
+            background-color: green;
+        }
+        #pink{
+             background-color: pink;
+        }
+        #yellow{
+             background-color: yellow;
+        }
+        #blue{
+             background-color: blue;
+        }
+    </style>
+</head>
+<body>
+    <button class="button"id="red">red</button>
+    <button class="button" id="green">green</button>
+    <button class="button"id="pink">pink</button>
+    <button class="button"id="yellow">yellow</button>
+    <button class="button"id="blue">blue</button>
+
+
+    <script>
+        let button=document.querySelectorAll(".button");//selecting all the buttons 
+        let body=document.querySelector("body");//selecting body of webpage
+        button.forEach((btn)=>{//forEach loop will on
+            btn.addEventListener("click",(e)=>{
+                console.log(e);//addEventListner() will bydefault event object will create,
+                console.log(e.target);//target will gives about the which button triggered
+                body.style.backgroundColor=e.target.id;
+            })
+        })
+    </script>
+</body>
+</html>

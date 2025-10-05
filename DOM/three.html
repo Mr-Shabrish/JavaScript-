@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Traversal Example</title>
+</head>
+<body>
+  <div class="parent">
+    <div class="day">Day1</div>
+    <div class="day">Day2</div>
+    <div class="day">Day3</div>
+    <div class="day">Day4</div>
+  </div>
+</body>
+<script>
+  let parent = document.querySelector(".parent");
+  let firstChild = parent.firstElementChild; 
+  let lastChild = parent.lastElementChild; 
+  let children = parent.children; 
+
+  let second = parent.children[1]; 
+  let prevSibling = second.previousElementSibling; 
+  let nextSibling = second.nextElementSibling; 
+  let childParent = second.parentElement; 
+
+  console.log("Parent:", parent);
+  console.log("First Child:", firstChild.innerText);
+  console.log("Last Child:", lastChild.innerText);
+  console.log("All Children:", children);
+  console.log("Second Child:", second.innerText);
+  console.log("Prev Sibling:", prevSibling.innerText);
+  console.log("Next Sibling:", nextSibling.innerText);
+  console.log("Parent of second:", childParent.className);
+</script>
+</html>

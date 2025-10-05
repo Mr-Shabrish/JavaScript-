@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SetTimeout</title>
+    
+</head>
+<body>
+    <h1 id="h1">Hello World</h1>
+    <button id="stop">stop</button>
+    <script>
+        // let ref=setTimeout(function(){
+        //     let x=document.getElementById("h1");
+        //     x.innerText="Shabrish java Script";
+        // },2000);
+
+        // document.getElementById("stop").addEventListener("click",(e)=>{
+        //     clearTimeout(ref);
+        // });
+
+        let ref=setInterval(function(){
+            let x=document.getElementById("h1");
+            x.innerText=`${Math.random()*10}`;
+        },2000);
+    document.getElementById("stop").addEventListener("click", (e) => {
+        clearInterval(ref);
+    });
+    </script>
+</body>
+</html>

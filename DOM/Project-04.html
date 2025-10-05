@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Guessing Game</title>
+    <style>
+        #main {
+            display: flex;
+            flex-direction: column;  /* stack items vertically */
+            justify-content: center;
+            align-items: center;   
+            height: 100vh;         
+            text-align: center;      
+        }
+        form {
+            margin: 15px 0;
+        }
+        input, button {
+            padding: 8px;
+            margin: 5px;
+            font-size: 16px;
+        }
+    </style>
+</head>
+<body>
+    <div id="main">
+        <h1>Number Guessing Game</h1>
+        <p>You have to Guess the Number 1 to 100</p>
+
+        <form id="guessForm">
+            <label for="Num">Enter Number : </label>
+            <input type="number" id="Num" placeholder="Enter Here !" min="1" max="100">
+            <button type="submit">Guess</button>
+        </form>
+
+        <p id="won"></p>
+        <hr>
+        <p id="Previous">Previous Guess : </p>
+        <p id="Guess">Guesses Remaining : 10</p>
+    </div>
+
+    <script>
+        let form = document.getElementById("guessForm");
+        let randomNum = Math.floor(Math.random() * 100) + 1;
+        let attempts = 0;
+        let maxAttempts = 10;
+
+        form.addEventListener("submit", function(e) {
+            e.preventDefault(); // stop form from refreshing
+            let UserGuess = parseInt(document.getElementById("Num").value);
+            attempts++;
+
+            if(UserGuess === randomNum) {
+                document.getElementById("won").textContent = "🎉 You Won, Congratulations!";
+                form.querySelector("button").disabled = true; // stop further guessing
+            } else {
+                document.getElementById("Previous").textContent = `Previous Guess : ${UserGuess}`;
+                document.getElementById("Guess").textContent = `Guesses Remaining : ${maxAttempts - attempts}`;
+            }
+
+            if(attempts >= maxAttempts && UserGuess !== randomNum){
+                document.getElementById("won").textContent = `❌ Game Over! The number was ${randomNum}`;
+                form.querySelector("button").disabled = true;
+            }
+
+            form.reset();
+        });
+    </script>
+</body>
+</html>

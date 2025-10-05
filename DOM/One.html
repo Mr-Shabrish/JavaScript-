@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dom Selectors</title>
+ 
+</head>
+<body>
+    <p class="para">Hello World</p>
+    <p class="para">Hello There...</p>
+    <p id="paraid">Hell00o</p>
+
+
+       <Script>
+        console.log("hello");
+        let classname=document.getElementsByClassName("para");
+        let a=Array.from(classname);
+        a.forEach((a)=>{
+        console.log(a);
+        })
+    </Script>
+</body>
+</html>

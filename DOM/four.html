@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1 id="h1">Hi Shabrish</h1>
+
+    <script>
+        let h = document.getElementById("h1");
+        let color = ["red", "green", "yellow", "blue", "orange"];
+        let text = ["Red", "Green", "Yellow", "Blue", "Orange"];
+
+        for (let i = 0; i < color.length; i++) {
+            let newEle = document.createElement("h3");
+            newEle.setAttribute("id", `id${i+1}`);
+            newEle.setAttribute("class", "h1class");
+            newEle.setAttribute("style", `color:${color[i]}`);
+            newEle.innerText = text[i];
+            h.appendChild(newEle);
+        }
+    </script>
+</body>
+</html>

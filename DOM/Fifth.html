@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DOM Changes</title>
+</head>
+<body style="background-color:black; color: white;">
+    <ul id="list">
+
+    </ul>
+</body>
+<script>
+
+    //Adding Elements
+    function AddLI(liname)
+    {
+        let ul=document.getElementById("list");
+        let li=document.createElement("li");
+        ul.appendChild(li);
+        li.innerText=`${liname}`;
+    }
+    AddLI("Java");
+    AddLI("python");
+
+    function OptiAdd(liname){
+    let ul=document.getElementById("list");
+    let li=document.createElement("li");
+    let txtnode=document.createTextNode(`${liname}`);
+    li.appendChild(txtnode);
+    ul.appendChild(li);
+    }
+    OptiAdd("C++");
+    OptiAdd("C");
+
+    //Editing Elements
+    let ul=document.getElementById("list");
+    ul.children[0].innerText="Changed Java"; //First way of editing
+
+    //2nd way
+    let li=document.createElement("li");
+    li.innerText="Changed Python";
+    ul.children[1].replaceWith(li);
+
+</script>
+</html>

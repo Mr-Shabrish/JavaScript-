@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automatic BackGround Color Changer</title>
+</head>
+<body>
+    <h1>Automatic BackGround Color Changer</h1>
+    <button id="start">Start</button>
+    <button id="stop">Stop</button>
+    <script>
+        let start=document.getElementById("start");
+        let stop=document.getElementById("stop");
+        let body=document.querySelector("body");
+         let x;
+        start.addEventListener("click",function(e){
+            x= setInterval(function(){
+                    let r = Math.floor(Math.random() * 266);
+                    let g = Math.floor(Math.random() * 266);
+                    let b = Math.floor(Math.random() * 266);
+
+                let color=`rgb(${r},${g},${b})`;
+                body.style.backgroundColor=color;
+            },1500);
+        });
+        stop.addEventListener("click",function(e){
+            clearInterval(x);
+        });
+    </script>
+</body>
+</html>
